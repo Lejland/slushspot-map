@@ -6,11 +6,17 @@ if [ "${EUID}" -ne 0 ]; then
   exit 1
 fi
 apt-get update
-apt-get install -y ca-certificates curl docker.io docker-compose-plugin
+apt-get install -y ca-certificates curl docker.io
+if docker compose version >/dev/null 2>&1; then
+  compose_cmd=(docker compose)
+else
+  apt-get install -y docker-compose
+  compose_cmd=(docker-compose)
+fi
 systemctl enable --now docker
 cd "$(cd "$(dirname "$0")/.." && pwd)"
-docker compose up --build -d
-docker compose ps
+"${compose_cmd[@]}" up --build -d
+"${compose_cmd[@]}" ps
 echo
 echo "SlushSpot is listening on port 3000. Point your reverse proxy to http://<LXC-IP>:3000."
 echo "After HTTPS is active, use https://your-domain in the browser so session cookies remain secure."
