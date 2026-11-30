@@ -1,0 +1,13 @@
+services:
+  slushspot:
+    build: .
+    container_name: slushspot
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - slushspot_d1:/app/.wrangler/state
+    environment:
+      PORT: "3000"
+volumes:
+  slushspot_d1:

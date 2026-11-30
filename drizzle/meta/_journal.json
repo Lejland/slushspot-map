@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "1",
+      "when": 1796043203416,
+      "tag": "0000_slushspot",
+      "breakpoints": true
+    }
+  ]
+}
