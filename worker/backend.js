@@ -1,6 +1,6 @@
 const BOOTSTRAP_ADMIN_EMAIL = "admin@slushspot.local";
 const DAY = 86400;
-const json = (value, status = 200, headers = {}) => new Response(JSON.stringify(value), {status, headers: {"content-type":"application/json; charset=utf-8", "cache-control":"no-store", ...headers}});
+const json = (value, status = 200, headers = {}) => { if (typeof status === "object") { headers = status.headers || status; status = 200; } return new Response(JSON.stringify(value), {status, headers: {"content-type":"application/json; charset=utf-8", "cache-control":"no-store", ...headers}}); };
 const fail = (message, status = 400) => json({error:message}, status);
 const base64 = bytes => btoa(String.fromCharCode(...new Uint8Array(bytes)));
 const from64 = value => Uint8Array.from(atob(value), c => c.charCodeAt(0));
