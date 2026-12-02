@@ -1,15 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="SlushSpot">
-  <rect width="512" height="512" rx="96" fill="#fffafc"/>
-  <g transform="translate(54 92)">
-    <defs>
-      <linearGradient id="cup" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#ff3d8d"/>
-        <stop offset=".62" stop-color="#ff7a42"/>
-        <stop offset="1" stop-color="#d8ff45"/>
-      </linearGradient>
-    </defs>
-    <path d="M16 0h102L103 286H31z" fill="url(#cup)"/>
-    <path d="M58-10h25L27 124H2z" fill="#1dcbd3" transform="rotate(4 42 56)"/>
-  </g>
-  <text x="192" y="286" fill="#20142e" font-family="Arial, Helvetica, sans-serif" font-size="76" font-weight="800" letter-spacing="-5">SlushSpot</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Slushie cup icon">
+  <rect width="512" height="512" rx="108" fill="#fffafc"/>
+  <path d="M138 142h236l-31 250c-2 17-16 30-33 30H202c-17 0-31-13-33-30z" fill="#ff4d8d"/>
+  <path d="M232 142h96l-53 280h-96z" fill="#ff7545"/>
+  <path d="M328 142h46l-31 250c-2 17-16 30-33 30h-35z" fill="#f1df48"/>
+  <path d="M264 63h42L198 250h-42z" fill="#1dcbd3" transform="rotate(10 252 156)"/>
+  <path d="M158 142h196" stroke="#fff" stroke-opacity=".5" stroke-width="10" stroke-linecap="round"/>
 </svg>
