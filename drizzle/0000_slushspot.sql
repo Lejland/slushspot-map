@@ -6,3 +6,10 @@ CREATE INDEX IF NOT EXISTS sessions_user_idx ON sessions(user_id);
 CREATE INDEX IF NOT EXISTS map_members_user_idx ON map_members(user_id);
 
 CREATE TABLE IF NOT EXISTS app_settings (key TEXT PRIMARY KEY, value_json TEXT NOT NULL, updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+
+CREATE TRIGGER IF NOT EXISTS cleanup_deleted_user BEFORE DELETE ON users BEGIN
+  DELETE FROM map_members WHERE map_id IN (SELECT id FROM maps WHERE owner_id=OLD.id);
+  DELETE FROM maps WHERE owner_id=OLD.id;
+  DELETE FROM map_members WHERE user_id=OLD.id;
+  DELETE FROM sessions WHERE user_id=OLD.id;
+END;
